@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f5d91">
+  <meta name="description" content="Calculate a vehicle's parking fee from entry and exit times.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Parking Fee Calculator">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+  <title>Vehicle Parking Fee Calculator</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">P</span><span>Parking Fee Calculator</span></a>
+      <button id="install-button" class="install-button" type="button">Install app</button>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">PARKING MADE SIMPLE</p>
+      <h1>Calculate your<br><span>parking fee.</span></h1>
+      <p>Enter the arrival and departure times to get a clear estimate.</p>
+    </section>
+
+    <section class="calculator">
+      <form id="parking-form" novalidate>
+        <div class="section-title"><span class="step">01</span><div><h2>Parking details</h2><p>Add the vehicle times and parking rates.</p></div></div>
+
+        <label for="vehicle-name">Vehicle or plate number <span>(optional)</span></label>
+        <input id="vehicle-name" type="text" maxlength="30" placeholder="e.g. ABC 1234">
+
+        <div class="time-grid">
+          <div>
+            <label for="entry-time">Entry time</label>
+            <input id="entry-time" type="time" required>
+          </div>
+          <div>
+            <label for="exit-time">Exit time</label>
+            <input id="exit-time" type="time" required>
+          </div>
+        </div>
+        <p class="hint">If exit time is earlier than entry time, it is counted as the next day.</p>
+
+        <div class="section-title rate-title"><span class="step">02</span><div><h2>Parking rates</h2><p>Sample rates are editable.</p></div></div>
+        <div class="rate-grid">
+          <div><label for="first-hour-rate">First started hour</label><div class="money-input"><span>₱</span><input id="first-hour-rate" type="number" min="0" step="0.01" value="40" required></div></div>
+          <div><label for="extra-hour-rate">Each extra hour</label><div class="money-input"><span>₱</span><input id="extra-hour-rate" type="number" min="0" step="0.01" value="20" required></div></div>
+        </div>
+
+        <button class="calculate-button" type="submit">Calculate parking fee <span aria-hidden="true">→</span></button>
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+      </form>
+
+      <aside class="result-card" aria-live="polite">
+        <div class="result-top"><span class="result-icon" aria-hidden="true">₱</span><span class="result-label">ESTIMATED TOTAL</span></div>
+        <strong id="fee-result" class="fee-result">₱0.00</strong>
+        <p id="result-message" class="result-message">Your fee estimate will appear here.</p>
+        <div class="result-divider"></div>
+        <div class="result-row"><span>Parking duration</span><strong id="duration-result">—</strong></div>
+        <div class="result-row"><span>Billable hours</span><strong id="hours-result">—</strong></div>
+        <div class="result-row"><span>Vehicle</span><strong id="vehicle-result">—</strong></div>
+        <p class="rate-note">Started hours are rounded up. The first started hour uses the first-hour rate; each following hour uses the extra-hour rate.</p>
+      </aside>
+    </section>
+
+    <p id="database-notice" class="database-notice" hidden></p>
+
+    <section class="history-panel" aria-labelledby="history-heading">
+      <div class="history-heading">
+        <div><p class="eyebrow">SAVED RECORDS</p><h2 id="history-heading">Parking history <span id="history-count" class="history-count">0</span></h2></div>
+        <p class="shared-note">Shared history: records saved here are visible to anyone using this app.</p>
+      </div>
+      <div id="history-list" class="history-list" aria-live="polite"><p class="history-empty">Connect the database to load saved parking records.</p></div>
+      <div class="history-pagination">
+        <button id="history-previous" type="button" disabled>← Previous</button>
+        <span id="history-page-label">Page 1 of 1</span>
+        <button id="history-next" type="button" disabled>Next →</button>
+      </div>
+      <p id="history-status" class="history-status" role="status"></p>
+    </section>
+
+    <footer><span>Vehicle Parking Fee Calculator</span><span id="connection-status"><i></i> Checking connection</span></footer>
+  </main>
+</body>
+</html>
